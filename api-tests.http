@@ -1,0 +1,120 @@
+# Bookstore API Test Collection
+# Use with REST Client extension in VS Code or similar HTTP client
+
+### Variables
+@baseUrl = http://localhost:3000/api
+@sellerToken = 
+@buyerToken = 
+
+### Health Check
+GET {{baseUrl}}/health
+
+### Register Seller
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "Test Seller",
+  "email": "testseller@example.com",
+  "password": "password123",
+  "role": "seller"
+}
+
+### Register Buyer
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "Test Buyer",
+  "email": "testbuyer@example.com",
+  "password": "password123",
+  "role": "buyer"
+}
+
+### Login Seller
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "seller1@example.com",
+  "password": "password123"
+}
+
+### Login Buyer
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "buyer1@example.com",
+  "password": "password123"
+}
+
+### Get All Books (Public)
+GET {{baseUrl}}/books
+
+### Get Book by ID (Public)
+GET {{baseUrl}}/books/1
+
+### Create Book (Seller Only)
+POST {{baseUrl}}/books
+Authorization: Bearer {{sellerToken}}
+Content-Type: application/json
+
+{
+  "title": "Test Book",
+  "description": "A test book for API testing",
+  "price": 19.99,
+  "stock": 10
+}
+
+### Get Seller's Books
+GET {{baseUrl}}/books/seller/my-books
+Authorization: Bearer {{sellerToken}}
+
+### Get Cart (Buyer Only)
+GET {{baseUrl}}/cart
+Authorization: Bearer {{buyerToken}}
+
+### Add to Cart (Buyer Only)
+POST {{baseUrl}}/cart/add
+Authorization: Bearer {{buyerToken}}
+Content-Type: application/json
+
+{
+  "bookId": 1,
+  "quantity": 2
+}
+
+### Update Cart Item
+PUT {{baseUrl}}/cart/1
+Authorization: Bearer {{buyerToken}}
+Content-Type: application/json
+
+{
+  "quantity": 3
+}
+
+### Remove from Cart
+DELETE {{baseUrl}}/cart/1
+Authorization: Bearer {{buyerToken}}
+
+### Place Order (Buyer Only)
+POST {{baseUrl}}/orders/place
+Authorization: Bearer {{buyerToken}}
+
+### Get Buyer Orders
+GET {{baseUrl}}/orders/my-orders
+Authorization: Bearer {{buyerToken}}
+
+### Get Seller Orders
+GET {{baseUrl}}/orders/seller/orders
+Authorization: Bearer {{sellerToken}}
+
+### Update Order Status (Seller Only)
+PUT {{baseUrl}}/orders/1/status
+Authorization: Bearer {{sellerToken}}
+Content-Type: application/json
+
+{
+  "status": "shipped"
+}
